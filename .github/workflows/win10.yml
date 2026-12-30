@@ -1,0 +1,39 @@
+name: win10-build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  RUSTFLAGS: -Ctarget-feature=+crt-static
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        shell: bash
+        run: rustup update stable --no-self-update && rustup default stable
+      - name: Build
+        shell: bash
+        run: cargo build --release --locked -p smooth-shell
+      - name: Package
+        shell: bash
+        run: cp target/release/smooth.exe smooth-win10.exe
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: smooth-win10
+          path: smooth-win10.exe
+      - name: Publish to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view win10-build >/dev/null 2>&1 || gh release create win10-build --title "smooth-win10 自动构建" --notes "Windows 10 适配版自动构建，基于 fursonek/smooth 0.7.1 源码。"
+          gh release upload win10-build smooth-win10.exe --clobber
