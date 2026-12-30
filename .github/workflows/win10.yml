@@ -35,5 +35,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view win10-build >/dev/null 2>&1 || gh release create win10-build --title "smooth-win10 自动构建" --notes "Windows 10 适配版自动构建，基于 fursonek/smooth 0.7.1 源码。"
+          gh release view win10-build >/dev/null 2>&1 || gh release create win10-build --title "smooth-win10 build" --notes "Automatic Windows 10 build of smooth-win10 (based on fursonek/smooth 0.7.1)."
           gh release upload win10-build smooth-win10.exe --clobber
