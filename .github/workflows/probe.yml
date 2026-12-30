@@ -8,4 +8,4 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "runner works"
+      - run: echo "runner works 2"
